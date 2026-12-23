@@ -75,7 +75,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .day{margin:18px 0 0;font-size:14px;font-weight:600;color:var(--mute)}
 .li>i svg{width:20px;height:20px}.li>i{color:var(--ac)}button.li{font-weight:400;min-height:64px}button.li b{font-weight:600}
 </style>
-<div class="sec"><h2>Gastos da semana</h2><small id="wt"></small><div class="wk" id="wk"></div><button class="pay" data-m="week" style="width:100%;margin-bottom:12px">Distribuir valor</button></div>
+<div class="sec"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><h2>Gastos da semana</h2><small id="wt"></small></div><button class="pay" data-m="week" aria-label="Alterar gastos da semana" style="flex:none;border:1px solid var(--ac)">Alterar</button></div><div class="wk" id="wk"></div></div>
 <div class="sec"><h2>Próximas contas</h2><div id="due"></div></div>
 <div class="sec"><h2>Últimos lançamentos</h2><div id="last"></div></div>
 </section>
@@ -227,6 +227,11 @@ $('form').onsubmit=e=>{e.preventDefault();const c=num(),mv=['in','out','save','t
     s.bal+=v;if(g)s.saved-=v;
     s.tx.unshift({d:$('desc').value.trim()||{in:'Recebimento',out:'Envio',save:'Guardado na meta',take:'Resgate da meta'}[mode],v,g,t:Date.now()})});
   $('dlg').close()};
+const fresh=async()=>{if(!location.protocol.startsWith('http')||document.hidden)return;
+  try{const a=await fetch(location.href,{cache:'reload'}),d=a.ok&&a.headers.get('last-modified');
+    if(!d||Date.parse(d)<=Date.parse(document.lastModified)||document.querySelector('dialog[open]')||sessionStorage.getItem('marola-ver')===d)return;
+    sessionStorage.setItem('marola-ver',d);location.reload()}catch{}};
+document.addEventListener('visibilitychange',fresh);fresh();
 const FK='marola-foto';
 const pic=u=>{$('pic').style.backgroundImage=u?`url("${u}")`:'';$('pic').textContent=u?'':'AN'};
 try{pic(localStorage.getItem(FK))}catch{}
