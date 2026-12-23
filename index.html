@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Arthur Novi">
+<title>Arthur Novi banco simulado</title>
+<meta name="claude:search" content="Simulador de banco digital fictício em português, com abas de início, extrato, cartão, metas e perfil com foto. A pessoa altera saldo (no perfil), fatura e limite, lança entradas e saídas, busca no extrato paga contas e guarda dinheiro de mentira. Visual preto e roxo, com faixa fixa de simulação. Também: protótipo de app bancário, saldo editável.">
+<style>
+:root{color-scheme:dark;--bg:#0a090d;--ink:#f4f1fa;--soft:#1d1a26;--mute:#aaa3b8;--deep:#000;--pos:#b9a2ff;--ac:#a58bff;--on:#120a2b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;background:none;cursor:pointer;padding:0;font-weight:600}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #888;outline-offset:2px}
+.w{max-width:560px;margin:auto;padding-inline:20px}
+h2{font-size:20px;margin:28px 0 8px}p{margin:0}
+small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sim{position:sticky;top:0;z-index:3;background:#000;color:#808080;text-align:center;font-size:12px;font-weight:500;padding:calc(4px + env(safe-area-inset-top,0px)) 16px 4px}
+header{background:var(--deep);color:#fff;padding:18px 0 56px}
+.bar{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700}
+.bar svg{width:34px;height:34px}.bar button{width:44px}#full{margin-left:auto}.bar button svg{width:24px;height:24px}
+.bal{position:relative;margin-top:-40px;background:#2a1d5c;border-radius:22px;padding:18px 20px;box-shadow:0 8px 28px #0003}
+.bal small{color:#d3c8f5}.bal p{font-size:clamp(28px,9vw,38px);font-weight:700;letter-spacing:-.02em;text-align:left;overflow-wrap:anywhere}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+</style>
+<div class="sim">Simulação: banco e valores fictícios</div>
+<header><div class="w bar"><svg viewBox="0 0 34 34" aria-hidden="true" style="stroke-width:3.2"><rect width="34" height="34" rx="10" fill="#a58bff" stroke="none"/><path d="M6 25L12 9l6 16V9l10 16V9M8.6 19.500h6.800" stroke="#120a2b"/></svg>Arthur Novi<button id="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="eye" aria-label="Ocultar ou mostrar valores"><svg viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
+<main class="w">
+<style>
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:22px;text-align:center}
+.acts button{font-size:14px;font-weight:500}
+.acts i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:18px;background:var(--soft)}
+.acts svg{width:24px;height:24px}
+.li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--soft);text-align:left}
+.li>i{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--soft);font-style:normal;font-weight:700}
+.li>div{flex:1;overflow-wrap:anywhere}.li b{white-space:nowrap}.pos{color:var(--pos)}.del{width:44px;font-size:20px;color:var(--mute)}
+</style>
+<section id="p-home">
+<div class="bal"><small>Saldo simulado</small><p id="bal"></p></div>
+<div class="acts">
+<button data-m="in"><i><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></i>Receber</button>
+<button data-m="out"><i><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg></i>Enviar</button>
+<button data-m="save"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></i>Guardar</button>
+<button id="undo"><i><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10H9"/></svg></i>Desfazer</button></div>
+<style>
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.tiles button{background:var(--soft);border-radius:20px;padding:16px;text-align:left;display:flex;flex-direction:column}
+.tiles b{font-size:20px;overflow-wrap:anywhere}.tiles .meter{width:100%;height:8px;background:var(--bg);margin:auto 0 8px}.tiles b+.meter{margin-top:14px}
+.sec{margin-top:26px;border:1px solid var(--soft);border-radius:20px;padding:16px 16px 4px}
+.sec h2{margin:0 0 4px;font-size:18px}.sec>div>:last-child{border:0}
+.sec .pay{background:var(--ac);color:var(--on);border-radius:12px;padding:0 14px;font-size:15px}
+</style>
+<div class="tiles"><button data-go="card"><small>Cartão</small><b id="tb"></b><span class="meter"><i id="tu"></i></span><small id="tl"></small></button>
+<button data-go="goal"><small>Metas</small><b id="ts"></b><span class="meter"><i id="tg"></i></span><small id="tt"></small></button></div>
+<div class="sec"><h2>Próximas contas</h2><div id="due"></div></div>
+<div class="sec"><h2>Últimos lançamentos</h2><div id="last"></div></div>
+</section>
+<style>
+#q{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--soft);padding:0 16px}
+.card{position:relative;aspect-ratio:1.586;max-width:380px;margin:0 auto 20px;border-radius:20px;padding:22px;background:linear-gradient(135deg,#a58bff,#4a2fb0 60%,#1b1040);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:20px}
+.card svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fff2;stroke-width:14}
+.card span{position:relative}
+.meter{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ac)}
+.big{font-size:32px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.two button{background:var(--soft);border-radius:14px;min-height:50px}
+</style>
+<section id="p-tx" hidden><h2>Extrato simulado</h2><input id="q" type="search" placeholder="Buscar lançamento" aria-label="Buscar lançamento"><div id="all"></div></section>
+<section id="p-card" hidden><h2>Cartão</h2>
+<div class="card"><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:#fff;stroke-opacity:.14;stroke-width:22"><path d="M150 215L205 55l55 160V55l95 160V55M172 160h66"/></svg><span>Arthur Novi</span><span>Cartão fictício</span></div>
+<small>Fatura simulada</small><p class="big" id="bill"></p><div class="meter"><i id="use"></i></div><small id="lim"></small>
+<div class="two"><button data-m="bill">Alterar fatura</button><button data-m="limit">Alterar limite</button></div></section>
+<section id="p-goal" hidden><h2>Metas</h2><small>Dinheiro simulado guardado</small><p class="big" id="saved"></p><div class="meter"><i id="gp"></i></div><small id="gt"></small>
+<div class="two"><button data-m="save">Guardar</button><button data-m="take">Resgatar</button><button data-m="goal">Alterar meta</button></div></section>
+<style>
+.who{display:flex;align-items:center;gap:16px;margin:28px 0 20px}.who h2{margin:0;font-size:24px}
+#pic{position:relative;flex:none;width:84px;height:84px;border-radius:50%;background:var(--ac) center/cover;color:var(--on);display:grid;place-items:center;font-size:28px;font-weight:700}
+#edit{display:grid;place-items:center;width:50px;height:50px;margin:24px 0 0 auto;border-radius:14px;background:var(--ac);color:var(--on)}#edit svg{width:22px;height:22px}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+.pick{display:grid;place-items:center;margin:0;min-height:50px;border-radius:14px;background:var(--soft);cursor:pointer}
+.pick:focus-within{outline:3px solid #888}
+dl{margin:0 0 20px}dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--soft)}dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:right}
+</style>
+<section id="p-me" hidden>
+<div class="who"><div id="pic">AN</div><div><h2>Arthur Novi</h2><small>Conta simulada</small></div></div>
+<dl><div><dt>Titular</dt><dd>Arthur Novi</dd></div><div><dt>Banco</dt><dd>Arthur Novi (fictício)</dd></div><div><dt>Agência fictícia</dt><dd>0000</dd></div><div><dt>Conta fictícia</dt><dd>00000-0</dd></div><div><dt>Saldo simulado</dt><dd id="mb"></dd></div></dl>
+<div class="two"><label class="pick">Escolher foto<input type="file" id="file" accept="image/*"></label><button id="nopic">Remover foto</button></div><p id="perr" role="alert"></p><button id="edit" data-m="bal" aria-label="Alterar saldo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></section>
+</main>
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--bg);border-top:1px solid var(--soft);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:8px}
+nav button{min-height:60px;font-size:13px;color:var(--mute)}nav svg{display:block;width:24px;height:24px;margin:0 auto 2px}
+nav [aria-current]{color:var(--ac)}
+dialog{border:0;border-radius:24px;width:min(420px,calc(100% - 32px));padding:22px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}dialog h2{margin:0 0 14px}
+label{display:block;font-weight:600;margin-bottom:14px}
+label input{display:block;width:100%;min-height:50px;margin-top:4px;border:2px solid var(--mute);border-radius:12px;background:none;padding:0 14px}
+#val{font-size:25px;font-weight:700}#err{color:var(--ink);font-size:15px}
+.ok{background:var(--ac)!important;color:var(--on)}
+</style>
+<nav aria-label="Seções"><div class="w">
+<button data-p="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</button>
+<button data-p="tx"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Extrato</button>
+<button data-p="card"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Cartão</button>
+<button data-p="goal"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Metas</button>
+<button data-p="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q0-7 8-7t8 7"/></svg>Perfil</button></div></nav>
+<dialog id="fs"><h2>Tela cheia no iPhone</h2><ol style="padding-left:22px;margin:0"><li>Abra o link deste app no Safari.</li><li>Toque em Compartilhar.</li><li>Escolha Adicionar à Tela de Início.</li><li>Se aparecer a opção de abrir como app da web, deixe ligada.</li><li>Abra pelo ícone criado.</li></ol><div class="two" style="grid-template-columns:1fr"><button class="ok" id="fsok">Entendi</button></div></dialog>
+<dialog id="dlg"><form id="form"><h2 id="ttl"></h2><label id="dl">Descrição<input id="desc" maxlength="40" autocomplete="off"></label><label>Valor em reais<input id="val" inputmode="numeric" autocomplete="off"></label><p id="err" role="alert"></p><div class="two"><button type="button" id="no">Cancelar</button><button class="ok">Salvar</button></div></form></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),K='marola-v1',H=36e5,n=Date.now();
+let s={bal:824735,bill:138690,limit:600000,saved:215000,goal:500000,hide:false,due:[{d:'Internet',v:9990,t:n+72*H},{d:'Academia',v:11900,t:n+168*H},{d:'Celular',v:5490,t:n+288*H}],tx:[
+{d:'Mercado do bairro',v:-18742,t:n-2*H},{d:'Salário simulado',v:520000,t:n-26*H},{d:'Conta de luz',v:-16430,t:n-50*H},{d:'Padaria',v:-2380,t:n-53*H},{d:'Farmácia',v:-6790,t:n-75*H},{d:'Venda do violão',v:85000,t:n-98*H}]},prev=null,mode='bal',page='home';
+try{const x=JSON.parse(localStorage.getItem(K));if(x&&Array.isArray(x.tx)&&Number.isFinite(x.bal))s={...s,...x}}catch{}
+const T={bal:'Alterar saldo',in:'Receber (simulado)',out:'Enviar (simulado)',save:'Guardar na meta',take:'Resgatar da meta',bill:'Alterar fatura',limit:'Alterar limite',goal:'Alterar meta'};
+const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),m=c=>s.hide?'R$ ••••':brl(c);
+const num=()=>Number($('val').value.replace(/\D/g,'').slice(0,13));
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const pct=(a,b)=>Math.min(100,b?a/b*100:0)+'%';
+const row=x=>{const r=el('div',null,'li'),d=el('div',x.d),k=el('button','×','del');
+  d.append(el('small',new Date(x.t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})));
+  k.setAttribute('aria-label','Excluir '+x.d);
+  k.onclick=()=>change(()=>{s.bal-=x.v;if(x.g)s.saved=Math.max(0,s.saved+x.v);s.tx.splice(s.tx.indexOf(x),1)});
+  r.append(el('i',x.d[0].toUpperCase()),d,el('b',(x.v>0&&!s.hide?'+':'')+m(x.v),x.v>0?'pos':''),k);return r};
+const list=(id,a)=>$(id).replaceChildren(...(a.length?a.map(row):[el('p','Nenhum lançamento encontrado.','li')]));
+const bill=x=>{const r=el('div',null,'li'),d=el('div',x.d),k=el('button','Pagar','pay');
+  d.append(el('small',m(x.v)+', vence '+new Date(x.t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})));
+  k.setAttribute('aria-label','Pagar '+x.d+' (simulado)');k.disabled=x.v>s.bal;if(k.disabled){k.style.opacity=.4;k.textContent='Sem saldo'}
+  k.onclick=()=>change(()=>{s.bal-=x.v;s.due.splice(s.due.indexOf(x),1);s.tx.unshift({d:x.d,v:-x.v,t:Date.now()})});
+  r.append(d,k);return r};
+const draw=()=>{
+  $('due').replaceChildren(...(s.due.length?s.due.map(bill):[el('p','Nenhuma conta pendente.','li')]));
+  $('tb').textContent=m(s.bill);$('tu').style.width=pct(s.bill,s.limit);$('tl').textContent=m(Math.max(0,s.limit-s.bill))+' livres';
+  $('ts').textContent=m(s.saved);$('tg').style.width=pct(s.saved,s.goal);$('tt').textContent='de '+m(s.goal);
+  $('bal').textContent=m(s.bal);$('undo').disabled=!prev;$('undo').style.opacity=prev?1:.45;
+  const q=$('q').value.trim().toLowerCase();list('last',s.tx.slice(0,4));list('all',s.tx.filter(x=>x.d.toLowerCase().includes(q)));
+  $('bill').textContent=m(s.bill);$('use').style.width=pct(s.bill,s.limit);$('lim').textContent=`Disponível: ${m(Math.max(0,s.limit-s.bill))} de ${m(s.limit)}`;
+  $('saved').textContent=m(s.saved);$('gp').style.width=pct(s.saved,s.goal);$('gt').textContent='Meta: '+m(s.goal);$('mb').textContent=m(s.bal);
+  for(const p of['home','tx','card','goal','me'])$('p-'+p).hidden=p!==page;
+  document.querySelectorAll('[data-p]').forEach(b=>b.dataset.p===page?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+const store=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
+const change=f=>{prev=JSON.stringify(s);f();store();draw()};
+const open=k=>{mode=k;$('ttl').textContent=T[k];$('dl').hidden=k!=='in'&&k!=='out';$('desc').value='';$('err').textContent='';
+  $('val').value=k in s?brl(Math.abs(s[k])):'';$('dlg').showModal();$('val').focus();$('val').select()};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>open(b.dataset.m));
+document.querySelectorAll('[data-p],[data-go]').forEach(b=>b.onclick=()=>{page=b.dataset.p||b.dataset.go;draw();scrollTo(0,0)});
+$('full').onclick=async()=>{try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(document.fullscreenEnabled)await document.documentElement.requestFullscreen();
+  else $('fs').showModal()}catch{if(!$('fs').open)$('fs').showModal()}};
+$('fsok').onclick=()=>$('fs').close();
+$('eye').onclick=()=>{s.hide=!s.hide;store();draw()};
+$('undo').onclick=()=>{if(prev){s=JSON.parse(prev);prev=null;store();draw()}};
+$('q').oninput=draw;$('no').onclick=()=>$('dlg').close();
+$('val').oninput=()=>{$('val').value=brl(num())};
+$('form').onsubmit=e=>{e.preventDefault();const c=num(),mv=['in','out','save','take'].includes(mode);
+  const bad=mv&&!c?'Digite um valor.':mode==='take'&&c>s.saved?'Valor maior que o guardado.':(mode==='out'||mode==='save')&&c>s.bal?'Saldo simulado insuficiente.':'';
+  if(bad){$('err').textContent=bad;return}
+  change(()=>{if(!mv){s[mode]=c;return}
+    const g=mode==='save'||mode==='take',v=mode==='in'||mode==='take'?c:-c;
+    s.bal+=v;if(g)s.saved-=v;
+    s.tx.unshift({d:$('desc').value.trim()||{in:'Recebimento',out:'Envio',save:'Guardado na meta',take:'Resgate da meta'}[mode],v,g,t:Date.now()})});
+  $('dlg').close()};
+const FK='marola-foto';
+const pic=u=>{$('pic').style.backgroundImage=u?`url("${u}")`:'';$('pic').textContent=u?'':'AN'};
+try{pic(localStorage.getItem(FK))}catch{}
+$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;$('perr').textContent='';
+  const i=new Image(),u=URL.createObjectURL(f);
+  i.onload=()=>{const c=document.createElement('canvas'),z=Math.min(i.width,i.height);c.width=c.height=256;
+    c.getContext('2d').drawImage(i,(i.width-z)/2,(i.height-z)/2,z,z,0,0,256,256);URL.revokeObjectURL(u);
+    const d=c.toDataURL('image/jpeg',.85);pic(d);try{localStorage.setItem(FK,d)}catch{$('perr').textContent='A foto não pôde ser salva neste navegador.'}};
+  i.onerror=()=>{URL.revokeObjectURL(u);$('perr').textContent='Não consegui abrir essa imagem.'};i.src=u;$('file').value=''};
+$('nopic').onclick=()=>{pic('');try{localStorage.removeItem(FK)}catch{}};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({s,prev,page,mode,q:$('q').value,o:$('dlg').open,v:$('val').value,d:$('desc').value}));
+const start=x=>{if(x?.s){s=x.s;prev=x.prev;page=x.page;$('q').value=x.q}draw();if(x?.o){open(x.mode);$('val').value=x.v;$('desc').value=x.d}};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>
