@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Arthur Novi">
 <title>Arthur Novi banco simulado</title>
-<meta name="claude:search" content="Simulador de banco digital fictício em português, com resumo da semana e abas de início, extrato, cartão, metas e perfil com foto. No perfil, com senha, a pessoa altera saldo, fatura e limite, lança entradas e saídas, busca no extrato paga contas e guarda dinheiro de mentira. Visual preto e roxo, com faixa fixa de simulação. Também: protótipo de app bancário, saldo editável.">
+<meta name="claude:search" content="Simulador de banco digital fictício em português, com resumo da semana e abas de início, extrato, cartão, metas e perfil com foto. No perfil, com senha, a pessoa altera saldo, fatura e limite, lança entradas e saídas, busca no extrato paga contas e guarda dinheiro de mentira. Visual preto e azul elétrico, com faixa fixa de simulação. Também: protótipo de app bancário, saldo editável.">
 <style>
-:root{color-scheme:dark;--bg:#0a090d;--ink:#f4f1fa;--soft:#1d1a26;--mute:#aaa3b8;--deep:#000;--pos:#b9a2ff;--ac:#a58bff;--on:#120a2b}
+:root{color-scheme:dark;--bg:#05080f;--ink:#f2f7ff;--soft:#111a2b;--mute:#9fb0c9;--deep:#000;--pos:#5fe3b1;--ac:#4aa3ff;--on:#00142e}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif;overflow-x:clip}
@@ -36,18 +36,18 @@ header{background:var(--deep);color:#fff;padding:12px 0 58px}
 .bar{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700}
 .bar svg{width:34px;height:34px}.bar button{width:44px}#full{margin-left:auto}.bar button svg{width:24px;height:24px}
 .flow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff1f}.flow b{font-size:16px;font-weight:600}
-.bal{position:relative;margin-top:-40px;background:linear-gradient(150deg,#33246d,#1c1340);border-radius:22px;padding:18px 20px;box-shadow:0 8px 28px #0003}
-.bal small{color:#d3c8f5}.bal p{font-size:clamp(28px,9vw,38px);font-weight:700;letter-spacing:-.02em;text-align:left;overflow-wrap:anywhere}
+.bal{position:relative;margin-top:-40px;background:radial-gradient(120% 140% at 100% 100%,#0f55c8,#0a2652 45%,#071529 80%);border:1px solid #2a66b8;border-radius:22px;padding:18px 20px;box-shadow:0 10px 34px #0f55c840}
+.bal small{color:#bcd6f7}.bal p{font-size:clamp(28px,9vw,38px);font-weight:700;letter-spacing:-.02em;text-align:left;overflow-wrap:anywhere}
 main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 </style>
 <div class="sim">Simulação: banco e valores fictícios</div>
-<header><div class="w bar"><svg viewBox="0 0 34 34" aria-hidden="true" style="stroke-width:3.2"><rect width="34" height="34" rx="10" fill="#a58bff" stroke="none"/><path d="M6 25L12 9l6 16V9l10 16V9M8.6 19.500h6.800" stroke="#120a2b"/></svg>Arthur Novi<button id="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="eye" aria-label="Ocultar ou mostrar valores"><svg viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
+<header><div class="w bar"><svg viewBox="0 0 34 34" aria-hidden="true" style="stroke-width:3.2"><rect width="34" height="34" rx="10" fill="#4aa3ff" stroke="none"/><path d="M6 25L12 9l6 16V9l10 16V9M8.6 19.500h6.800" stroke="#00142e"/></svg>Arthur Novi<button id="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="eye" aria-label="Ocultar ou mostrar valores"><svg viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
 <main class="w">
 <style>
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:22px;text-align:center}
 .acts button{font-size:14px;font-weight:500}
 .acts i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:18px;background:var(--soft)}
-.acts svg{width:24px;height:24px}
+.acts svg{width:24px;height:24px}.acts i{color:var(--ac);border:1px solid #1d2c47}
 .li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--soft);text-align:left}
 .li>i{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--soft);font-style:normal;font-weight:700}
 .li>div{flex:1;overflow-wrap:anywhere}.li b{white-space:nowrap}.pos{color:var(--pos)}.del{width:44px;font-size:20px;color:var(--mute)}
@@ -71,7 +71,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 <button data-go="goal"><small>Metas</small><b id="ts"></b><span class="meter"><i id="tg"></i></span><small id="tt"></small></button></div>
 <style>
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;height:118px;margin:14px 0 12px;text-align:center}
-.wk div{display:flex;flex-direction:column;justify-content:flex-end;gap:6px}.wk i{display:block;min-height:4px;border-radius:6px;background:#4b4070}.wk .now i{background:var(--ac)}.wk small{font-size:13px}
+.wk div{display:flex;flex-direction:column;justify-content:flex-end;gap:6px}.wk i{display:block;min-height:4px;border-radius:6px;background:#1f3f6b}.wk .now i{background:var(--ac)}.wk small{font-size:13px}
 .day{margin:18px 0 0;font-size:14px;font-weight:600;color:var(--mute)}
 .li>i svg{width:20px;height:20px}.li>i{color:var(--ac)}button.li{font-weight:400;min-height:64px}button.li b{font-weight:600}
 </style>
@@ -81,7 +81,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 </section>
 <style>
 #q{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--soft);padding:0 16px}
-.card{position:relative;aspect-ratio:1.586;max-width:380px;margin:0 auto 20px;border-radius:20px;padding:22px;background:linear-gradient(135deg,#a58bff,#4a2fb0 60%,#1b1040);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:20px}
+.card{position:relative;aspect-ratio:1.586;max-width:380px;margin:0 auto 20px;border-radius:20px;padding:22px;background:linear-gradient(135deg,#4aa3ff,#0f55c8 60%,#061430);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:20px}
 .card svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fff2;stroke-width:14}
 .card span{position:relative}
 .meter{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ac)}
@@ -90,7 +90,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 </style>
 <section id="p-tx" hidden><h2>Extrato simulado</h2><input id="q" type="search" placeholder="Buscar lançamento" aria-label="Buscar lançamento"><div id="all"></div></section>
 <section id="p-card" hidden><h2>Cartão</h2>
-<div class="card"><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:#fff;stroke-opacity:.14;stroke-width:22"><path d="M150 215L205 55l55 160V55l95 160V55M172 160h66"/></svg><span>Arthur Novi</span><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:none"><rect x="24" y="92" width="50" height="37" rx="8" fill="#e6dcff"/><path d="M24 105h16v11H24M74 105H58v11h16M40 92v37M58 92v37" stroke="#6d57b5" stroke-width="1.6"/></svg><span>Cartão fictício<small style="color:#e6dcff">Final 0000</small></span></div>
+<div class="card"><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:#fff;stroke-opacity:.14;stroke-width:22"><path d="M150 215L205 55l55 160V55l95 160V55M172 160h66"/></svg><span>Arthur Novi</span><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:none"><rect x="24" y="92" width="50" height="37" rx="8" fill="#d6e8ff"/><path d="M24 105h16v11H24M74 105H58v11h16M40 92v37M58 92v37" stroke="#3a6fb0" stroke-width="1.6"/></svg><span>Cartão fictício<small style="color:#d6e8ff">Final 0000</small></span></div>
 <small>Fatura simulada</small><p class="big" id="bill"></p><div class="meter"><i id="use"></i></div><small id="lim"></small></section>
 <section id="p-goal" hidden><h2>Metas</h2><small>Dinheiro simulado guardado</small><p class="big" id="saved"></p><div class="meter"><i id="gp"></i></div><small id="gt"></small>
 <div class="two"><button data-m="save">Guardar</button><button data-m="take">Resgatar</button></div></section>
