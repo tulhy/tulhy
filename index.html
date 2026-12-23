@@ -75,7 +75,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .day{margin:18px 0 0;font-size:14px;font-weight:600;color:var(--mute)}
 .li>i svg{width:20px;height:20px}.li>i{color:var(--ac)}button.li{font-weight:400;min-height:64px}button.li b{font-weight:600}
 </style>
-<div class="sec"><h2>Gastos da semana</h2><small id="wt"></small><div class="wk" id="wk"></div></div>
+<div class="sec"><h2>Gastos da semana</h2><small id="wt"></small><div class="wk" id="wk"></div><button class="pay" data-m="week" style="width:100%;margin-bottom:12px">Distribuir valor</button></div>
 <div class="sec"><h2>Próximas contas</h2><div id="due"></div></div>
 <div class="sec"><h2>Últimos lançamentos</h2><div id="last"></div></div>
 </section>
@@ -137,7 +137,7 @@ const $=i=>document.getElementById(i),K='marola-v1',H=36e5,n=Date.now();
 let s={bal:824735,bill:138690,limit:600000,saved:215000,goal:500000,hide:false,due:[{d:'Internet',v:9990,t:n+72*H},{d:'Academia',v:11900,t:n+168*H},{d:'Celular',v:5490,t:n+288*H}],tx:[
 {d:'Mercado do bairro',v:-18742,t:n-2*H},{d:'Salário simulado',v:520000,t:n-26*H},{d:'Conta de luz',v:-16430,t:n-50*H},{d:'Padaria',v:-2380,t:n-53*H},{d:'Farmácia',v:-6790,t:n-75*H},{d:'Venda do violão',v:85000,t:n-98*H}]},prev=null,mode='bal',page='home';
 try{const x=JSON.parse(localStorage.getItem(K));if(x&&Array.isArray(x.tx)&&Number.isFinite(x.bal))s={...s,...x}}catch{}
-const T={in:'Receber (simulado)',out:'Enviar (simulado)',save:'Guardar na meta',take:'Resgatar da meta'};
+const T={in:'Receber (simulado)',out:'Enviar (simulado)',save:'Guardar na meta',take:'Resgatar da meta',week:'Distribuir na semana (simulado)'};
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),m=c=>s.hide?'R$ ••••':brl(c);
 const num=()=>Number($('val').value.replace(/\D/g,'').slice(0,13));
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
@@ -157,6 +157,13 @@ const week=()=>{const w=s.tx.filter(x=>Date.now()-x.t<7*864e5&&!x.g),sum=a=>a.re
   $('fin').textContent=m(sum(w.filter(x=>x.v>0)));$('fout').textContent=m(sum(out));$('wt').textContent='Total de '+m(sum(out))+' em 7 dias';
   const ds=[6,5,4,3,2,1,0].map(i=>{const d=new Date();d.setDate(d.getDate()-i);return[d,sum(out.filter(x=>dk(x.t)===d.toDateString()))]}),mx=Math.max(1,...ds.map(d=>d[1]));
   $('wk').replaceChildren(...ds.map(([d,v],i)=>{const c=el('div',null,i===6?'now':''),k=el('i');k.style.height=(s.hide?4:v/mx*82)+'px';c.title=m(v);c.append(k,el('small',i===6?'Hoje':d.toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3)));return c}))};
+const NM=['Mercado','Padaria','Restaurante','Farmácia','Lanche','Combustível','Transporte','Papelaria','Cinema','Roupas'];
+const split=c=>{const now=Date.now(),k=Math.min(c,7+Math.floor(Math.random()*4)),w=Array.from({length:k},()=>.25+Math.random()),sum=w.reduce((a,b)=>a+b,0);
+  const v=w.map(x=>1+Math.floor((c-k)*x/sum));v[Math.floor(Math.random()*k)]+=c-v.reduce((a,b)=>a+b,0);
+  const days=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5),names=[...NM].sort(()=>Math.random()-.5);
+  const add=v.map((x,i)=>{const n=i<7?days[i]:Math.floor(Math.random()*7),d=new Date(now);d.setDate(d.getDate()-n);d.setHours(0,0,0,0);
+    const t=n?d.getTime()+(8+Math.random()*14)*H:d.getTime()+Math.random()*(now-d.getTime());return{d:names[i],v:-x,t:Math.floor(t),r:true}});
+  s.tx=[...s.tx.filter(x=>x.v>0||x.g||now-x.t>=7*864e5),...add].sort((a,b)=>b.t-a.t)};
 const list=(id,a)=>$(id).replaceChildren(...(a.length?(id==='all'?[...a].sort((x,y)=>y.t-x.t).flatMap((x,i,l)=>i&&dk(l[i-1].t)===dk(x.t)?[row(x,true)]:[el('p',day(x.t),'day'),row(x,true)]):a.map(x=>row(x))):[el('p','Nenhum lançamento encontrado.','li')]));
 const bill=x=>{const r=el('div',null,'li'),d=el('div',x.d),k=el('button','Pagar','pay');
   d.append(el('small',m(x.v)+', vence '+new Date(x.t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})));
@@ -206,16 +213,16 @@ $('pr').onclick=()=>{if(!$('pr').dataset.c){$('pr').dataset.c=1;$('pr').textCont
   setP(null);prev=null;Object.assign(s,{bal:0,bill:0,limit:0,saved:0,goal:0,tx:[]});store();draw();$('pw').close();ask()};
 $('ef').onsubmit=e=>{e.preventDefault();change(()=>F.forEach(([k])=>{s[k]=Number($('e-'+k).value.replace(/\D/g,'').slice(0,13))}));$('ed').close()};
 $('dok').onclick=()=>$('det').close();
-$('ddel').onclick=()=>{const x=sel;$('det').close();change(()=>{s.bal-=x.v;if(x.g)s.saved=Math.max(0,s.saved+x.v);s.tx.splice(s.tx.indexOf(x),1)})};
+$('ddel').onclick=()=>{const x=sel;$('det').close();change(()=>{if(!x.r)s.bal-=x.v;if(x.g)s.saved=Math.max(0,s.saved+x.v);s.tx.splice(s.tx.indexOf(x),1)})};
 $('fsok').onclick=()=>$('fs').close();
 $('eye').onclick=()=>{s.hide=!s.hide;store();draw()};
 $('undo').onclick=()=>{if(prev){s=JSON.parse(prev);prev=null;store();draw()}};
 $('q').oninput=draw;$('no').onclick=()=>$('dlg').close();
 $('val').oninput=()=>{$('val').value=brl(num())};
 $('form').onsubmit=e=>{e.preventDefault();const c=num(),mv=['in','out','save','take'].includes(mode);
-  const bad=mv&&!c?'Digite um valor.':mode==='take'&&c>s.saved?'Valor maior que o guardado.':(mode==='out'||mode==='save')&&c>s.bal?'Saldo simulado insuficiente.':'';
+  const bad=(mv||mode==='week')&&!c?'Digite um valor.':mode==='take'&&c>s.saved?'Valor maior que o guardado.':(mode==='out'||mode==='save')&&c>s.bal?'Saldo simulado insuficiente.':'';
   if(bad){$('err').textContent=bad;return}
-  change(()=>{if(!mv){s[mode]=c;return}
+  change(()=>{if(mode==='week'){split(c);return}if(!mv){s[mode]=c;return}
     const g=mode==='save'||mode==='take',v=mode==='in'||mode==='take'?c:-c;
     s.bal+=v;if(g)s.saved-=v;
     s.tx.unshift({d:$('desc').value.trim()||{in:'Recebimento',out:'Envio',save:'Guardado na meta',take:'Resgate da meta'}[mode],v,g,t:Date.now()})});
