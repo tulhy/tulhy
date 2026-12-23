@@ -159,7 +159,7 @@ const week=()=>{const w=s.tx.filter(x=>Date.now()-x.t<7*864e5&&!x.g),sum=a=>a.re
   $('wk').replaceChildren(...ds.map(([d,v],i)=>{const c=el('div',null,i===6?'now':''),k=el('i');k.style.height=(s.hide?4:v/mx*82)+'px';c.title=m(v);c.append(k,el('small',i===6?'Hoje':d.toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3)));return c}))};
 const NM=['Mercado','Padaria','Restaurante','Farmácia','Lanche','Combustível','Transporte','Papelaria','Cinema','Roupas'];
 const split=c=>{const now=Date.now(),k=Math.min(c,7+Math.floor(Math.random()*4)),w=Array.from({length:k},()=>.25+Math.random()),sum=w.reduce((a,b)=>a+b,0);
-  const v=w.map(x=>1+Math.floor((c-k)*x/sum));v[Math.floor(Math.random()*k)]+=c-v.reduce((a,b)=>a+b,0);
+  const v=w.map(x=>1+Math.floor((c-k)*x/sum));if(k)v[Math.floor(Math.random()*k)]+=c-v.reduce((a,b)=>a+b,0);
   const days=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5),names=[...NM].sort(()=>Math.random()-.5);
   const add=v.map((x,i)=>{const n=i<7?days[i]:Math.floor(Math.random()*7),d=new Date(now);d.setDate(d.getDate()-n);d.setHours(0,0,0,0);
     const t=n?d.getTime()+(8+Math.random()*14)*H:d.getTime()+Math.random()*(now-d.getTime());return{d:names[i],v:-x,t:Math.floor(t),r:true}});
@@ -197,11 +197,13 @@ const setP=v=>{mem=v;try{v?localStorage.setItem(PK,JSON.stringify(v)):localStora
 const hash=async(w,salt)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(w),'PBKDF2',false,['deriveBits']);
   return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new Uint8Array(salt),iterations:200000},k,256))].join()};
 const fmt=v=>brl(Number(v.replace(/\D/g,'').slice(0,13)));
-$('el').replaceChildren(...F.map(([k,n])=>{const l=el('label',n),i=document.createElement('input');i.id='e-'+k;i.inputMode='numeric';i.autocomplete='off';i.oninput=()=>{i.value=fmt(i.value)};l.append(i);return l}));
+$('el').replaceChildren(...[...F,['week','Gastos da semana']].map(([k,n])=>{const l=el('label',n),i=document.createElement('input');i.id='e-'+k;i.inputMode='numeric';i.autocomplete='off';i.oninput=()=>{i.value=fmt(i.value)};l.append(i);return l}));
 let first=false;
 const ask=f=>{first=f===true;const c=!getP();$('px').textContent=first?'Agora não':'Cancelar';$('pf').reset();$('pe').textContent='';$('pt').textContent=c?'Crie uma senha':'Digite a senha';$('pn').textContent=c?'Ela protege a alteração dos valores neste aparelho. Use uma que você não usa em outro lugar.':'';
   $('p2l').hidden=c?false:true;$('pr').hidden=c;$('pr').textContent='Esqueci a senha';$('pr').dataset.c='';$('pw').showModal();$('p1').focus()};
-const edit=()=>{F.forEach(([k])=>{$('e-'+k).value=brl(Math.max(0,s[k]))});$('ed').showModal()};
+const spent=()=>s.tx.reduce((a,x)=>x.v<0&&!x.g&&Date.now()-x.t<7*864e5?a-x.v:a,0);
+let wk0='';
+const edit=()=>{wk0=$('e-week').value=brl(spent());F.forEach(([k])=>{$('e-'+k).value=brl(Math.max(0,s[k]))});$('ed').showModal()};
 $('edit').onclick=()=>ask();$('px').onclick=()=>$('pw').close();$('ex').onclick=()=>$('ed').close();
 $('pf').onsubmit=async e=>{e.preventDefault();const w=$('p1').value,c=getP();
   try{if(!c){if(w.length<4){$('pe').textContent='Use pelo menos 4 caracteres.';return}
@@ -211,7 +213,7 @@ $('pf').onsubmit=async e=>{e.preventDefault();const w=$('p1').value,c=getP();
     $('pf').reset();$('pw').close();if(!first)edit()}catch{$('pe').textContent='Este navegador não permitiu verificar a senha.'}};
 $('pr').onclick=()=>{if(!$('pr').dataset.c){$('pr').dataset.c=1;$('pr').textContent='Toque de novo: apaga a senha e zera os valores';return}
   setP(null);prev=null;Object.assign(s,{bal:0,bill:0,limit:0,saved:0,goal:0,tx:[]});store();draw();$('pw').close();ask()};
-$('ef').onsubmit=e=>{e.preventDefault();change(()=>F.forEach(([k])=>{s[k]=Number($('e-'+k).value.replace(/\D/g,'').slice(0,13))}));$('ed').close()};
+$('ef').onsubmit=e=>{e.preventDefault();change(()=>{F.forEach(([k])=>{s[k]=Number($('e-'+k).value.replace(/\D/g,'').slice(0,13))});const w=$('e-week').value;if(w!==wk0)split(Number(w.replace(/\D/g,'').slice(0,13)))});$('ed').close()};
 $('dok').onclick=()=>$('det').close();
 $('ddel').onclick=()=>{const x=sel;$('det').close();change(()=>{if(!x.r)s.bal-=x.v;if(x.g)s.saved=Math.max(0,s.saved+x.v);s.tx.splice(s.tx.indexOf(x),1)})};
 $('fsok').onclick=()=>$('fs').close();
