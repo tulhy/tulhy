@@ -40,7 +40,7 @@ header{background:var(--deep);color:#fff;padding:12px 0 58px}
 .bal small{color:#bcd6f7}.bal p{font-size:clamp(28px,9vw,38px);font-weight:700;letter-spacing:-.02em;text-align:left;overflow-wrap:anywhere}
 main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 </style>
-<div class="sim">Aviso: este banco está em processo de criação (Demo)</div>
+<div class="sim">Demo: banco em criação, valores fictícios</div>
 <header><div class="w bar"><svg viewBox="0 0 34 34" aria-hidden="true" style="stroke-width:3.2"><rect width="34" height="34" rx="10" fill="#4aa3ff" stroke="none"/><path d="M6 25L12 9l6 16V9l10 16V9M8.6 19.500h6.800" stroke="#00142e"/></svg>Arthur Novi<button id="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="eye" aria-label="Ocultar ou mostrar valores"><svg viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
 <main class="w">
 <style>
@@ -53,7 +53,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .li>div{flex:1;overflow-wrap:anywhere}.li b{white-space:nowrap}.pos{color:var(--pos)}.del{width:44px;font-size:20px;color:var(--mute)}
 </style>
 <section id="p-home">
-<div class="bal"><small>Saldo demo</small><p id="bal"></p><div class="flow"><div><small>Entradas em 7 dias</small><b id="fin"></b></div><div><small>Saídas em 7 dias</small><b id="fout"></b></div></div></div>
+<div class="bal"><small>Saldo</small><p id="bal"></p><div class="flow"><div><small>Entradas em 7 dias</small><b id="fin"></b></div><div><small>Saídas em 7 dias</small><b id="fout"></b></div></div></div>
 <div class="acts">
 <button data-m="in"><i><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></i>Receber</button>
 <button data-m="out"><i><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg></i>Enviar</button>
@@ -74,12 +74,12 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .wk button{width:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}.wk i{display:block;min-height:4px;border-radius:6px;background:#1f3f6b}.wk .now i{background:var(--ac)}.wk [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:2px}.wk [aria-pressed=true] small{color:var(--ink)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
 #bf input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}#bf .chk{display:flex;align-items:center;gap:12px}#bf .chk input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--ac)}
-.due{flex:1;text-align:left;font-weight:400;overflow-wrap:anywhere}.wk small{font-size:13px}
+.mb{flex:none;border:1px solid var(--ac);color:var(--ac);border-radius:12px;padding:0 14px;font-size:15px}.mh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:18px;font-size:18px}.wk small{font-size:13px}
 .day{margin:18px 0 0;font-size:14px;font-weight:600;color:var(--mute)}
 .li>i svg{width:20px;height:20px}.li>i{color:var(--ac)}button.li{font-weight:400;min-height:64px}button.li b{font-weight:600}
 </style>
-<div class="sec"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><h2>Gastos da semana</h2><small id="wt"></small></div><button class="pay" data-m="week" aria-label="Alterar gastos da semana" style="flex:none;border:1px solid var(--ac)">Alterar</button></div><div class="wk" id="wk"></div><div id="wd"></div></div>
-<div class="sec"><div class="top"><h2>Próximas contas</h2><button class="pay" id="badd" aria-label="Adicionar conta" style="flex:none;border:1px solid var(--ac)">Adicionar</button></div><div id="due"></div></div>
+<div class="sec"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><h2>Gastos da semana</h2><small id="wt"></small></div></div><div class="wk" id="wk"></div><div id="wd"></div></div>
+<div class="sec"><div class="top"><h2>Próximas contas</h2></div><div id="due"></div></div>
 <div class="sec"><div class="top"><h2>Últimos lançamentos</h2><button class="pay" data-go="tx" style="flex:none;border:1px solid var(--ac)">Ver todos</button></div><div id="last"></div></div>
 </section>
 <style>
@@ -91,11 +91,11 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .big{font-size:32px;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.two button{background:var(--soft);border-radius:14px;min-height:50px}
 </style>
-<section id="p-tx" hidden><h2>Extrato demo</h2><input id="q" type="search" placeholder="Buscar lançamento" aria-label="Buscar lançamento"><div id="all"></div></section>
+<section id="p-tx" hidden><h2>Extrato</h2><input id="q" type="search" placeholder="Buscar lançamento" aria-label="Buscar lançamento"><div id="all"></div></section>
 <section id="p-card" hidden><h2>Cartão</h2>
 <div class="card"><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:#fff;stroke-opacity:.14;stroke-width:22"><path d="M150 215L205 55l55 160V55l95 160V55M172 160h66"/></svg><span>Arthur Novi</span><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:none"><rect x="24" y="92" width="50" height="37" rx="8" fill="#d6e8ff"/><path d="M24 105h16v11H24M74 105H58v11h16M40 92v37M58 92v37" stroke="#3a6fb0" stroke-width="1.6"/></svg><span>Cartão fictício<small style="color:#d6e8ff">Final 0000</small></span></div>
-<small>Fatura demo</small><p class="big" id="bill"></p><div class="meter"><i id="use"></i></div><small id="lim"></small></section>
-<section id="p-goal" hidden><h2>Metas</h2><small>Dinheiro demo guardado</small><p class="big" id="saved"></p><div class="meter"><i id="gp"></i></div><small id="gt"></small>
+<small>Fatura</small><p class="big" id="bill"></p><div class="meter"><i id="use"></i></div><small id="lim"></small></section>
+<section id="p-goal" hidden><h2>Metas</h2><small>Dinheiro guardado</small><p class="big" id="saved"></p><div class="meter"><i id="gp"></i></div><small id="gt"></small>
 <div class="two"><button data-m="save">Guardar</button><button data-m="take">Resgatar</button></div></section>
 <style>
 .who{display:flex;align-items:center;gap:16px;margin:28px 0 20px}.who h2{margin:0;font-size:24px}
@@ -108,8 +108,8 @@ dl{margin:0 0 20px}dl div{display:flex;justify-content:space-between;gap:16px;pa
 </style>
 <section id="p-me" hidden>
 <div class="who"><div id="pic">AN</div><div><h2>Arthur Novi</h2><small>Conta demo</small></div></div>
-<dl><div><dt>Titular</dt><dd>Arthur Novi</dd></div><div><dt>Banco</dt><dd>Arthur Novi (demo)</dd></div><div><dt>Agência demo</dt><dd>0000</dd></div><div><dt>Conta demo</dt><dd>00000-0</dd></div><div><dt>Saldo demo</dt><dd id="mb"></dd></div></dl>
-<div class="two"><label class="pick">Escolher foto<input type="file" id="file" accept="image/*"></label><button id="nopic">Remover foto</button></div><p id="perr" role="alert"></p><button id="edit" aria-label="Alterar valores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></section>
+<dl><div><dt>Titular</dt><dd>Arthur Novi</dd></div><div><dt>Banco</dt><dd>Arthur Novi</dd></div><div><dt>Agência</dt><dd>0000</dd></div><div><dt>Conta</dt><dd>00000-0</dd></div><div><dt>Saldo</dt><dd id="mb"></dd></div></dl>
+<button id="edit" aria-label="Editar tudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></section>
 </main>
 <style>
 nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--bg);border-top:1px solid var(--soft);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -130,8 +130,13 @@ label input{display:block;width:100%;min-height:50px;margin-top:4px;border:2px s
 <button data-p="goal"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Metas</button>
 <button data-p="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q0-7 8-7t8 7"/></svg>Perfil</button></div></nav>
 <dialog id="pw"><form id="pf"><h2 id="pt"></h2><p id="pn" style="margin-bottom:14px;color:var(--mute);font-size:15px"></p><label>Senha<input id="p1" type="password" autocomplete="off"></label><label id="p2l">Repita a senha<input id="p2" type="password" autocomplete="off"></label><p id="pe" role="alert"></p><div class="two"><button type="button" id="px">Cancelar</button><button class="ok">Continuar</button></div><button type="button" id="pr" style="width:100%;margin-top:10px;color:var(--mute);font-size:15px"></button></form></dialog>
-<dialog id="ed"><form id="ef"><h2>Alterar valores demo</h2><div id="el"></div><div class="two"><button type="button" id="ex">Cancelar</button><button class="ok">Salvar</button></div></form></dialog>
-<dialog id="det"><small>Lançamento demo</small><h2 id="dt" style="margin:4px 0 0"></h2><p id="dv" class="big"></p><small id="dd"></small><div class="two"><button id="ddel">Excluir</button><button id="ded">Editar</button></div><div class="two" style="grid-template-columns:1fr;margin-top:10px"><button class="ok" id="dok">Fechar</button></div></dialog>
+<dialog id="mn"><div class="top"><h2 style="margin:0">Editar</h2><button id="mx" class="mb">Fechar</button></div>
+<div class="mh"><b>Valores</b><button id="mv" class="mb">Alterar</button></div><small>Saldo, fatura, limite, meta e gastos da semana</small>
+<div class="mh"><b>Foto</b></div><div class="two" style="margin-top:8px"><label class="pick">Escolher foto<input type="file" id="file" accept="image/*"></label><button id="nopic">Remover foto</button></div><p id="perr" role="alert"></p>
+<div class="mh"><b>Contas</b><button id="badd" class="mb">Adicionar</button></div><div id="mb2"></div>
+<div class="mh"><b>Lançamentos</b></div><div id="mt"></div></dialog>
+<dialog id="ed"><form id="ef"><h2>Alterar valores</h2><div id="el"></div><div class="two"><button type="button" id="ex">Cancelar</button><button class="ok">Salvar</button></div></form></dialog>
+<dialog id="det"><small>Lançamento</small><h2 id="dt" style="margin:4px 0 0"></h2><p id="dv" class="big"></p><small id="dd"></small><div class="two" id="dad"><button id="ddel">Excluir</button><button id="ded">Editar</button></div><div class="two" style="grid-template-columns:1fr;margin-top:10px"><button class="ok" id="dok">Fechar</button></div></dialog>
 <dialog id="bd"><form id="bf"><h2 id="bt"></h2><label>Descrição<input id="bn" maxlength="40" autocomplete="off"></label><label>Valor em reais<input id="bv" inputmode="numeric" autocomplete="off"></label><label><span id="bl"></span><input id="bw" type="date"></label><label class="chk" id="bml"><input id="bm" type="checkbox">Repetir todo mês</label><p id="be" role="alert"></p><div class="two"><button type="button" id="bx">Cancelar</button><button class="ok">Salvar</button></div><div class="two" id="bdl" style="grid-template-columns:1fr;margin-top:10px"><button type="button" id="bdel">Excluir conta</button></div></form></dialog>
 <dialog id="fs"><h2>Tela cheia no iPhone</h2><ol style="padding-left:22px;margin:0"><li>Abra o link deste app no Safari.</li><li>Toque em Compartilhar.</li><li>Escolha Adicionar à Tela de Início.</li><li>Se aparecer a opção de abrir como app da web, deixe ligada.</li><li>Abra pelo ícone criado.</li></ol><div class="two" style="grid-template-columns:1fr"><button class="ok" id="fsok">Entendi</button></div></dialog>
 <dialog id="dlg"><form id="form"><h2 id="ttl"></h2><label id="dl">Descrição<input id="desc" maxlength="40" autocomplete="off"></label><label>Valor em reais<input id="val" inputmode="numeric" autocomplete="off"></label><p id="err" role="alert"></p><div class="two"><button type="button" id="no">Cancelar</button><button class="ok">Salvar</button></div></form></dialog>
@@ -139,9 +144,9 @@ label input{display:block;width:100%;min-height:50px;margin-top:4px;border:2px s
 {
 const $=i=>document.getElementById(i),K='marola-v1',H=36e5,n=Date.now();
 let s={bal:824735,bill:138690,limit:600000,saved:215000,goal:500000,hide:false,due:[{d:'Internet',v:9990,t:n+72*H},{d:'Academia',v:11900,t:n+168*H},{d:'Celular',v:5490,t:n+288*H}],tx:[
-{d:'Mercado do bairro',v:-18742,t:n-2*H},{d:'Salário demo',v:520000,t:n-26*H},{d:'Conta de luz',v:-16430,t:n-50*H},{d:'Padaria',v:-2380,t:n-53*H},{d:'Farmácia',v:-6790,t:n-75*H},{d:'Venda do violão',v:85000,t:n-98*H}]},prev=null,mode='bal',page='home';
+{d:'Mercado do bairro',v:-18742,t:n-2*H},{d:'Salário',v:520000,t:n-26*H},{d:'Conta de luz',v:-16430,t:n-50*H},{d:'Padaria',v:-2380,t:n-53*H},{d:'Farmácia',v:-6790,t:n-75*H},{d:'Venda do violão',v:85000,t:n-98*H}]},prev=null,mode='bal',page='home';
 try{const x=JSON.parse(localStorage.getItem(K));if(x&&Array.isArray(x.tx)&&Number.isFinite(x.bal))s={...s,...x}}catch{}
-const T={in:'Receber (demo)',out:'Enviar (demo)',save:'Guardar na meta',take:'Resgatar da meta',week:'Distribuir na semana (demo)'};
+const T={in:'Receber',out:'Enviar',save:'Guardar na meta',take:'Resgatar da meta'};
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),m=c=>s.hide?'R$ ••••':brl(c);
 const num=()=>Number($('val').value.replace(/\D/g,'').slice(0,13));
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
@@ -153,9 +158,9 @@ const dk=v=>new Date(v).toDateString();
 const day=v=>dk(v)===dk(Date.now())?'Hoje':dk(v)===dk(Date.now()-864e5)?'Ontem':new Date(v).toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
 const hm=v=>new Date(v).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 let sel=null,wd=null;
-const row=(x,full)=>{const r=el('button',null,'li'),d=el('div',x.d);
+const row=(x,full,adm)=>{const r=el('button',null,'li'),d=el('div',x.d);
   d.append(el('small',full===true?hm(x.t):day(x.t)+', '+hm(x.t)));
-  r.onclick=()=>{sel=x;$('dt').textContent=x.d;$('ded').hidden=!!x.g;$('dv').textContent=(x.v>0&&!s.hide?'+':'')+m(x.v);$('dd').textContent=day(x.t)+', '+hm(x.t);$('det').showModal()};
+  r.onclick=()=>{sel=x;$('dt').textContent=x.d;$('dad').hidden=!adm;$('ded').hidden=!!x.g;$('dv').textContent=(x.v>0&&!s.hide?'+':'')+m(x.v);$('dd').textContent=day(x.t)+', '+hm(x.t);$('det').showModal()};
   r.append(icon(x),d,el('b',(x.v>0&&!s.hide?'+':'')+m(x.v),x.v>0?'pos':''));return r};
 const week=()=>{const w=s.tx.filter(x=>Date.now()-x.t<7*864e5&&!x.g),sum=a=>a.reduce((n,x)=>n+Math.abs(x.v),0),out=w.filter(x=>x.v<0);
   $('fin').textContent=m(sum(w.filter(x=>x.v>0)));$('fout').textContent=m(sum(out));$('wt').textContent='Total de '+m(sum(out))+' em 7 dias';
@@ -174,11 +179,12 @@ const list=(id,a)=>$(id).replaceChildren(...(a.length?(id==='all'?[...a].sort((x
 const nextM=x=>{const d=new Date(x.t),k=x.day||d.getDate(),y=d.getFullYear(),n=d.getMonth()+1;return new Date(y,n,Math.min(k,new Date(y,n+1,0).getDate()),12).getTime()};
 const due=x=>{const z=v=>new Date(v).setHours(0,0,0,0),n=Math.round((z(x.t)-z(Date.now()))/864e5);
   return n<0?'venceu '+new Date(x.t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):n===0?'vence hoje':n===1?'vence amanhã':'vence '+new Date(x.t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
-const bill=x=>{const r=el('div',null,'li'),d=el('button',x.d,'due'),k=el('button','Pagar','pay');
-  d.append(el('small',m(x.v)+', '+due(x)+(x.rep?', todo mês':'')));d.setAttribute('aria-label','Editar conta '+x.d);d.onclick=()=>form('due',x);
-  k.setAttribute('aria-label','Pagar '+x.d+' (demo)');k.disabled=x.v>s.bal;if(k.disabled){k.style.opacity=.4;k.textContent='Sem saldo'}
+const bill=x=>{const r=el('div',null,'li'),d=el('div',x.d),k=el('button','Pagar','pay');
+  d.append(el('small',m(x.v)+', '+due(x)+(x.rep?', todo mês':'')));
+  k.setAttribute('aria-label','Pagar '+x.d+'');k.disabled=x.v>s.bal;if(k.disabled){k.style.opacity=.4;k.textContent='Sem saldo'}
   k.onclick=()=>change(()=>{s.bal-=x.v;s.tx.unshift({d:x.d,v:-x.v,t:Date.now()});if(x.rep)x.t=nextM(x);else s.due.splice(s.due.indexOf(x),1)});
   r.append(d,k);return r};
+const mbill=x=>{const r=el('button',null,'li'),d=el('div',x.d);d.append(el('small',due(x)+(x.rep?', todo mês':'')));r.setAttribute('aria-label','Editar conta '+x.d);r.onclick=()=>form('due',x);r.append(d,el('b',m(x.v)));return r};
 let fk='due',fx=null;
 const iso=v=>{const d=new Date(v),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
 const form=(k,x)=>{fk=k;fx=x;const b=k==='due';$('bt').textContent=b?(x?'Editar conta':'Nova conta'):'Editar lançamento';$('bl').textContent=b?'Vencimento':'Data';
@@ -186,6 +192,8 @@ const form=(k,x)=>{fk=k;fx=x;const b=k==='due';$('bt').textContent=b?(x?'Editar 
   $('bml').hidden=!b;$('bdl').hidden=!b||!x;$('be').textContent='';$('bd').showModal()};
 const draw=()=>{
   $('due').replaceChildren(...(s.due.length?[...s.due].sort((a,b)=>a.t-b.t).map(bill):[el('p','Nenhuma conta pendente.','li')]));
+  $('mb2').replaceChildren(...(s.due.length?[...s.due].sort((a,b)=>a.t-b.t).map(mbill):[el('p','Nenhuma conta pendente.','li')]));
+  $('mt').replaceChildren(...(s.tx.length?[...s.tx].sort((a,b)=>b.t-a.t).map(x=>row(x,false,true)):[el('p','Nenhum lançamento.','li')]));
   $('tb').textContent=m(s.bill);$('tu').style.width=pct(s.bill,s.limit);$('tl').textContent=m(Math.max(0,s.limit-s.bill))+' livres';
   $('ts').textContent=m(s.saved);$('tg').style.width=pct(s.saved,s.goal);$('tt').textContent='de '+m(s.goal);
   $('bal').textContent=m(s.bal);$('undo').disabled=!prev;$('undo').style.opacity=prev?1:.45;
@@ -218,13 +226,13 @@ const ask=f=>{first=f===true;const c=!getP();$('px').textContent=first?'Agora n�
 const spent=()=>s.tx.reduce((a,x)=>x.v<0&&!x.g&&Date.now()-x.t<7*864e5?a-x.v:a,0);
 let wk0='';
 const edit=()=>{wk0=$('e-week').value=brl(spent());F.forEach(([k])=>{$('e-'+k).value=brl(Math.max(0,s[k]))});$('ed').showModal()};
-$('edit').onclick=()=>ask();$('px').onclick=()=>$('pw').close();$('ex').onclick=()=>$('ed').close();
+$('edit').onclick=()=>ask();$('mx').onclick=()=>$('mn').close();$('mv').onclick=()=>edit();$('px').onclick=()=>$('pw').close();$('ex').onclick=()=>$('ed').close();
 $('pf').onsubmit=async e=>{e.preventDefault();const w=$('p1').value,c=getP();
   try{if(!c){if(w.length<4){$('pe').textContent='Use pelo menos 4 caracteres.';return}
       if(w!==$('p2').value){$('pe').textContent='As senhas não são iguais.';return}
       const salt=[...crypto.getRandomValues(new Uint8Array(16))];setP({salt,h:await hash(w,salt)})}
     else if(await hash(w,c.salt)!==c.h){$('pe').textContent='Senha incorreta.';$('p1').select();return}
-    $('pf').reset();$('pw').close();if(!first)edit()}catch{$('pe').textContent='Este navegador não permitiu verificar a senha.'}};
+    $('pf').reset();$('pw').close();if(!first)$('mn').showModal()}catch{$('pe').textContent='Este navegador não permitiu verificar a senha.'}};
 $('pr').onclick=()=>{if(!$('pr').dataset.c){$('pr').dataset.c=1;$('pr').textContent='Toque de novo: apaga a senha e zera os valores';return}
   setP(null);prev=null;Object.assign(s,{bal:0,bill:0,limit:0,saved:0,goal:0,tx:[]});store();draw();$('pw').close();ask()};
 $('ef').onsubmit=e=>{e.preventDefault();change(()=>{F.forEach(([k])=>{s[k]=Number($('e-'+k).value.replace(/\D/g,'').slice(0,13))});const w=$('e-week').value;if(w!==wk0)split(Number(w.replace(/\D/g,'').slice(0,13)))});$('ed').close()};
@@ -247,9 +255,9 @@ $('undo').onclick=()=>{if(prev){s=JSON.parse(prev);prev=null;store();draw()}};
 $('q').oninput=draw;$('no').onclick=()=>$('dlg').close();
 $('val').oninput=()=>{$('val').value=brl(num())};
 $('form').onsubmit=e=>{e.preventDefault();const c=num(),mv=['in','out','save','take'].includes(mode);
-  const bad=(mv||mode==='week')&&!c?'Digite um valor.':mode==='take'&&c>s.saved?'Valor maior que o guardado.':(mode==='out'||mode==='save')&&c>s.bal?'Saldo demo insuficiente.':'';
+  const bad=mv&&!c?'Digite um valor.':mode==='take'&&c>s.saved?'Valor maior que o guardado.':(mode==='out'||mode==='save')&&c>s.bal?'Saldo insuficiente.':'';
   if(bad){$('err').textContent=bad;return}
-  change(()=>{if(mode==='week'){split(c);return}if(!mv){s[mode]=c;return}
+  change(()=>{if(!mv){s[mode]=c;return}
     const g=mode==='save'||mode==='take',v=mode==='in'||mode==='take'?c:-c;
     s.bal+=v;if(g)s.saved-=v;
     s.tx.unshift({d:$('desc').value.trim()||{in:'Recebimento',out:'Envio',save:'Guardado na meta',take:'Resgate da meta'}[mode],v,g,t:Date.now()})});
