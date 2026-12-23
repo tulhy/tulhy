@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Arthur Novi">
-<title>Arthur Novi banco simulado</title>
+<title>Arthur Novi banco demo</title>
 <meta name="claude:search" content="Simulador de banco digital fictício em português, com resumo da semana e abas de início, extrato, cartão, metas e perfil com foto. No perfil, com senha, a pessoa altera saldo, fatura e limite, lança entradas e saídas, busca no extrato paga contas e guarda dinheiro de mentira. Visual preto e azul elétrico, com faixa fixa de simulação. Também: protótipo de app bancário, saldo editável.">
 <style>
 :root{color-scheme:dark;--bg:#05080f;--ink:#f2f7ff;--soft:#111a2b;--mute:#9fb0c9;--deep:#000;--pos:#5fe3b1;--ac:#4aa3ff;--on:#00142e}
@@ -53,7 +53,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .li>div{flex:1;overflow-wrap:anywhere}.li b{white-space:nowrap}.pos{color:var(--pos)}.del{width:44px;font-size:20px;color:var(--mute)}
 </style>
 <section id="p-home">
-<div class="bal"><small>Saldo simulado</small><p id="bal"></p><div class="flow"><div><small>Entradas em 7 dias</small><b id="fin"></b></div><div><small>Saídas em 7 dias</small><b id="fout"></b></div></div></div>
+<div class="bal"><small>Saldo demo</small><p id="bal"></p><div class="flow"><div><small>Entradas em 7 dias</small><b id="fin"></b></div><div><small>Saídas em 7 dias</small><b id="fout"></b></div></div></div>
 <div class="acts">
 <button data-m="in"><i><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></i>Receber</button>
 <button data-m="out"><i><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg></i>Enviar</button>
@@ -88,11 +88,11 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .big{font-size:32px;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.two button{background:var(--soft);border-radius:14px;min-height:50px}
 </style>
-<section id="p-tx" hidden><h2>Extrato simulado</h2><input id="q" type="search" placeholder="Buscar lançamento" aria-label="Buscar lançamento"><div id="all"></div></section>
+<section id="p-tx" hidden><h2>Extrato demo</h2><input id="q" type="search" placeholder="Buscar lançamento" aria-label="Buscar lançamento"><div id="all"></div></section>
 <section id="p-card" hidden><h2>Cartão</h2>
 <div class="card"><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:#fff;stroke-opacity:.14;stroke-width:22"><path d="M150 215L205 55l55 160V55l95 160V55M172 160h66"/></svg><span>Arthur Novi</span><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:none"><rect x="24" y="92" width="50" height="37" rx="8" fill="#d6e8ff"/><path d="M24 105h16v11H24M74 105H58v11h16M40 92v37M58 92v37" stroke="#3a6fb0" stroke-width="1.6"/></svg><span>Cartão fictício<small style="color:#d6e8ff">Final 0000</small></span></div>
-<small>Fatura simulada</small><p class="big" id="bill"></p><div class="meter"><i id="use"></i></div><small id="lim"></small></section>
-<section id="p-goal" hidden><h2>Metas</h2><small>Dinheiro simulado guardado</small><p class="big" id="saved"></p><div class="meter"><i id="gp"></i></div><small id="gt"></small>
+<small>Fatura demo</small><p class="big" id="bill"></p><div class="meter"><i id="use"></i></div><small id="lim"></small></section>
+<section id="p-goal" hidden><h2>Metas</h2><small>Dinheiro demo guardado</small><p class="big" id="saved"></p><div class="meter"><i id="gp"></i></div><small id="gt"></small>
 <div class="two"><button data-m="save">Guardar</button><button data-m="take">Resgatar</button></div></section>
 <style>
 .who{display:flex;align-items:center;gap:16px;margin:28px 0 20px}.who h2{margin:0;font-size:24px}
@@ -127,17 +127,17 @@ label input{display:block;width:100%;min-height:50px;margin-top:4px;border:2px s
 <button data-p="goal"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Metas</button>
 <button data-p="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q0-7 8-7t8 7"/></svg>Perfil</button></div></nav>
 <dialog id="pw"><form id="pf"><h2 id="pt"></h2><p id="pn" style="margin-bottom:14px;color:var(--mute);font-size:15px"></p><label>Senha<input id="p1" type="password" autocomplete="off"></label><label id="p2l">Repita a senha<input id="p2" type="password" autocomplete="off"></label><p id="pe" role="alert"></p><div class="two"><button type="button" id="px">Cancelar</button><button class="ok">Continuar</button></div><button type="button" id="pr" style="width:100%;margin-top:10px;color:var(--mute);font-size:15px"></button></form></dialog>
-<dialog id="ed"><form id="ef"><h2>Alterar valores simulados</h2><div id="el"></div><div class="two"><button type="button" id="ex">Cancelar</button><button class="ok">Salvar</button></div></form></dialog>
-<dialog id="det"><small>Lançamento simulado</small><h2 id="dt" style="margin:4px 0 0"></h2><p id="dv" class="big"></p><small id="dd"></small><div class="two"><button id="ddel">Excluir</button><button class="ok" id="dok">Fechar</button></div></dialog>
+<dialog id="ed"><form id="ef"><h2>Alterar valores demo</h2><div id="el"></div><div class="two"><button type="button" id="ex">Cancelar</button><button class="ok">Salvar</button></div></form></dialog>
+<dialog id="det"><small>Lançamento demo</small><h2 id="dt" style="margin:4px 0 0"></h2><p id="dv" class="big"></p><small id="dd"></small><div class="two"><button id="ddel">Excluir</button><button class="ok" id="dok">Fechar</button></div></dialog>
 <dialog id="fs"><h2>Tela cheia no iPhone</h2><ol style="padding-left:22px;margin:0"><li>Abra o link deste app no Safari.</li><li>Toque em Compartilhar.</li><li>Escolha Adicionar à Tela de Início.</li><li>Se aparecer a opção de abrir como app da web, deixe ligada.</li><li>Abra pelo ícone criado.</li></ol><div class="two" style="grid-template-columns:1fr"><button class="ok" id="fsok">Entendi</button></div></dialog>
 <dialog id="dlg"><form id="form"><h2 id="ttl"></h2><label id="dl">Descrição<input id="desc" maxlength="40" autocomplete="off"></label><label>Valor em reais<input id="val" inputmode="numeric" autocomplete="off"></label><p id="err" role="alert"></p><div class="two"><button type="button" id="no">Cancelar</button><button class="ok">Salvar</button></div></form></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),K='marola-v1',H=36e5,n=Date.now();
 let s={bal:824735,bill:138690,limit:600000,saved:215000,goal:500000,hide:false,due:[{d:'Internet',v:9990,t:n+72*H},{d:'Academia',v:11900,t:n+168*H},{d:'Celular',v:5490,t:n+288*H}],tx:[
-{d:'Mercado do bairro',v:-18742,t:n-2*H},{d:'Salário simulado',v:520000,t:n-26*H},{d:'Conta de luz',v:-16430,t:n-50*H},{d:'Padaria',v:-2380,t:n-53*H},{d:'Farmácia',v:-6790,t:n-75*H},{d:'Venda do violão',v:85000,t:n-98*H}]},prev=null,mode='bal',page='home';
+{d:'Mercado do bairro',v:-18742,t:n-2*H},{d:'Salário demo',v:520000,t:n-26*H},{d:'Conta de luz',v:-16430,t:n-50*H},{d:'Padaria',v:-2380,t:n-53*H},{d:'Farmácia',v:-6790,t:n-75*H},{d:'Venda do violão',v:85000,t:n-98*H}]},prev=null,mode='bal',page='home';
 try{const x=JSON.parse(localStorage.getItem(K));if(x&&Array.isArray(x.tx)&&Number.isFinite(x.bal))s={...s,...x}}catch{}
-const T={in:'Receber (simulado)',out:'Enviar (simulado)',save:'Guardar na meta',take:'Resgatar da meta',week:'Distribuir na semana (simulado)'};
+const T={in:'Receber (demo)',out:'Enviar (demo)',save:'Guardar na meta',take:'Resgatar da meta',week:'Distribuir na semana (demo)'};
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),m=c=>s.hide?'R$ ••••':brl(c);
 const num=()=>Number($('val').value.replace(/\D/g,'').slice(0,13));
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
@@ -167,7 +167,7 @@ const split=c=>{const now=Date.now(),k=Math.min(c,7+Math.floor(Math.random()*4))
 const list=(id,a)=>$(id).replaceChildren(...(a.length?(id==='all'?[...a].sort((x,y)=>y.t-x.t).flatMap((x,i,l)=>i&&dk(l[i-1].t)===dk(x.t)?[row(x,true)]:[el('p',day(x.t),'day'),row(x,true)]):a.map(x=>row(x))):[el('p','Nenhum lançamento encontrado.','li')]));
 const bill=x=>{const r=el('div',null,'li'),d=el('div',x.d),k=el('button','Pagar','pay');
   d.append(el('small',m(x.v)+', vence '+new Date(x.t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})));
-  k.setAttribute('aria-label','Pagar '+x.d+' (simulado)');k.disabled=x.v>s.bal;if(k.disabled){k.style.opacity=.4;k.textContent='Sem saldo'}
+  k.setAttribute('aria-label','Pagar '+x.d+' (demo)');k.disabled=x.v>s.bal;if(k.disabled){k.style.opacity=.4;k.textContent='Sem saldo'}
   k.onclick=()=>change(()=>{s.bal-=x.v;s.due.splice(s.due.indexOf(x),1);s.tx.unshift({d:x.d,v:-x.v,t:Date.now()})});
   r.append(d,k);return r};
 const draw=()=>{
@@ -220,7 +220,7 @@ $('undo').onclick=()=>{if(prev){s=JSON.parse(prev);prev=null;store();draw()}};
 $('q').oninput=draw;$('no').onclick=()=>$('dlg').close();
 $('val').oninput=()=>{$('val').value=brl(num())};
 $('form').onsubmit=e=>{e.preventDefault();const c=num(),mv=['in','out','save','take'].includes(mode);
-  const bad=(mv||mode==='week')&&!c?'Digite um valor.':mode==='take'&&c>s.saved?'Valor maior que o guardado.':(mode==='out'||mode==='save')&&c>s.bal?'Saldo simulado insuficiente.':'';
+  const bad=(mv||mode==='week')&&!c?'Digite um valor.':mode==='take'&&c>s.saved?'Valor maior que o guardado.':(mode==='out'||mode==='save')&&c>s.bal?'Saldo demo insuficiente.':'';
   if(bad){$('err').textContent=bad;return}
   change(()=>{if(mode==='week'){split(c);return}if(!mv){s[mode]=c;return}
     const g=mode==='save'||mode==='take',v=mode==='in'||mode==='take'?c:-c;
