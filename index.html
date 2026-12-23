@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="apple-touch-icon" href="icon.png?v=2">
-<link rel="icon" href="icon.png?v=2">
-<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="icon.png?v=3">
+<link rel="icon" href="icon.png?v=3">
+<meta name="theme-color" content="#084a22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arthur Novi">
 <title>Arthur Novi banco demo</title>
-<meta name="claude:search" content="Simulador de banco digital fictício em português, com resumo da semana e abas de início, extrato, cartão, metas e perfil com foto. No perfil, com senha, a pessoa altera saldo, fatura e limite, lança entradas e saídas, busca no extrato paga contas e guarda dinheiro de mentira. Visual preto e azul elétrico, com faixa fixa de simulação. Também: protótipo de app bancário, saldo editável.">
+<meta name="claude:search" content="Simulador de banco digital fictício em português, com resumo da semana e abas de início, extrato, cartão, metas e perfil com foto. No perfil, com senha, a pessoa altera saldo, fatura e limite, lança entradas e saídas, busca no extrato paga contas e guarda dinheiro de mentira. Visual verde, amarelo e branco com tema agro, com faixa fixa de simulação. Também: protótipo de app bancário, saldo editável.">
 <style>
-:root{color-scheme:dark;--bg:#05080f;--ink:#f2f7ff;--soft:#111a2b;--mute:#9fb0c9;--deep:#000;--pos:#5fe3b1;--ac:#4aa3ff;--on:#00142e}
+:root{color-scheme:light;--bg:#fff;--ink:#12301c;--soft:#edf4e8;--mute:#52685a;--deep:#0b5d2c;--pos:#0b7a3b;--ac:#0f7a3a;--on:#fff;--sun:#f5bf1a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{min-height:44px;border:0;background:none;cursor:pointer;padding:0;font-weight:600}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-:focus-visible{outline:3px solid #888;outline-offset:2px}
+:focus-visible{outline:3px solid #c79300;outline-offset:2px}
 .w{max-width:560px;margin:auto;padding-inline:20px}
 h2{font-size:20px;margin:28px 0 8px}p{margin:0}
 body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -31,23 +31,23 @@ small{display:block;color:var(--mute);font-size:14px;font-weight:400}
 </head>
 <body>
 <style>
-.sim{position:sticky;top:0;z-index:3;background:#000;color:#808080;text-align:center;font-size:12px;font-weight:500;padding:calc(4px + env(safe-area-inset-top,0px)) 16px 4px}
-header{background:var(--deep);color:#fff;padding:12px 0 58px}
+.sim{position:sticky;top:0;z-index:3;background:#084a22;color:#fbeeb0;text-align:center;font-size:12px;font-weight:500;padding:calc(4px + env(safe-area-inset-top,0px)) 16px 4px}
+header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 38Q90 4 200 30T400 18V70H0z' fill='%231c8440'/%3E%3Cpath d='M0 54Q120 18 240 44T400 36V70H0z' fill='%23f5bf1a'/%3E%3Cpath d='M0 62Q130 34 260 56T400 50V70H0z' fill='%23ffdc62'/%3E%3C/svg%3E") bottom/100% 70px no-repeat,linear-gradient(#084a22,#12743a);color:#fff;padding:12px 0 88px}
 .bar{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700}
 .bar svg{width:34px;height:34px}.bar button{width:44px}#full{margin-left:auto}.bar button svg{width:24px;height:24px}
-.flow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff1f}.flow b{font-size:16px;font-weight:600}
-.bal{position:relative;margin-top:-40px;background:radial-gradient(120% 140% at 100% 100%,#0f55c8,#0a2652 45%,#071529 80%);border:1px solid #2a66b8;border-radius:22px;padding:18px 20px;box-shadow:0 10px 34px #0f55c840}
-.bal small{color:#bcd6f7}.bal p{font-size:clamp(28px,9vw,38px);font-weight:700;letter-spacing:-.02em;text-align:left;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid #dce8d4}.flow b{font-size:16px;font-weight:600}
+.bal{position:relative;margin-top:-56px;background:#fff;border:1px solid #dce8d4;border-radius:22px;padding:18px 20px;box-shadow:0 10px 28px #0b3d1e2e}
+.bal>p{color:var(--deep)}.bal p{font-size:clamp(28px,9vw,38px);font-weight:700;letter-spacing:-.02em;text-align:left;overflow-wrap:anywhere}
 main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 </style>
 <div class="sim">Demo: banco em criação, valores fictícios</div>
-<header><div class="w bar"><svg viewBox="0 0 34 34" aria-hidden="true" style="stroke-width:3.2"><rect width="34" height="34" rx="10" fill="#4aa3ff" stroke="none"/><path d="M6 25L12 9l6 16V9l10 16V9M8.6 19.500h6.800" stroke="#00142e"/></svg>Arthur Novi<button id="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="eye" aria-label="Ocultar ou mostrar valores"><svg viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
+<header><div class="w bar"><svg viewBox="0 0 34 34" aria-hidden="true" style="stroke-width:3.2"><rect width="34" height="34" rx="10" fill="#f5bf1a" stroke="none"/><path d="M6 25L12 9l6 16V9l10 16V9M8.6 19.500h6.800" stroke="#084a22"/></svg>Arthur Novi<button id="full" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="eye" aria-label="Ocultar ou mostrar valores"><svg viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
 <main class="w">
 <style>
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:22px;text-align:center}
 .acts button{font-size:14px;font-weight:500}
 .acts i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:18px;background:var(--soft)}
-.acts svg{width:24px;height:24px}.acts i{color:var(--ac);border:1px solid #1d2c47}
+.acts svg{width:24px;height:24px}.acts i{color:var(--ac);border:1px solid #d5e5cc}
 .li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--soft);text-align:left}
 .li>i{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--soft);font-style:normal;font-weight:700}
 .li>div{flex:1;overflow-wrap:anywhere}.li b{white-space:nowrap}.pos{color:var(--pos)}.del{width:44px;font-size:20px;color:var(--mute)}
@@ -62,7 +62,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 <style>
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
 .tiles button{background:var(--soft);border-radius:20px;padding:16px;text-align:left;display:flex;flex-direction:column}
-.tiles b{font-size:20px;overflow-wrap:anywhere}.tiles .meter{width:100%;height:8px;background:var(--bg);margin:auto 0 8px}.tiles b+.meter{margin-top:14px}
+.tiles b{font-size:20px;overflow-wrap:anywhere}.tiles .meter{width:100%;height:8px;background:#d3e3ca;margin:auto 0 8px}.tiles b+.meter{margin-top:14px}
 .sec{margin-top:26px;border:1px solid var(--soft);border-radius:20px;padding:16px 16px 4px}
 .sec h2{margin:0 0 4px;font-size:18px}.sec>div>:last-child{border:0}
 .sec .pay{background:none;border:1px solid var(--ac);color:var(--ac);border-radius:12px;padding:0 14px;font-size:15px}
@@ -71,7 +71,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 <button data-go="goal"><small>Metas</small><b id="ts"></b><span class="meter"><i id="tg"></i></span><small id="tt"></small></button></div>
 <style>
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;height:118px;margin:14px 0 12px;text-align:center}
-.wk button{width:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}.wk i{display:block;min-height:4px;border-radius:6px;background:#1f3f6b}.wk .now i{background:var(--ac)}.wk [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:2px}.wk [aria-pressed=true] small{color:var(--ink)}
+.wk button{width:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}.wk i{display:block;min-height:4px;border-radius:6px;background:#a9cf9f}.wk .now i{background:var(--sun)}.wk [aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:2px}.wk [aria-pressed=true] small{color:var(--ink)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
 #bf input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}#bf .chk{display:flex;align-items:center;gap:12px}#bf .chk input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--ac)}
 .mb{flex:none;border:1px solid var(--ac);color:var(--ac);border-radius:12px;padding:0 14px;font-size:15px}.mh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:18px;font-size:18px}.wk small{font-size:13px}
@@ -84,16 +84,16 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 </section>
 <style>
 #q{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--soft);padding:0 16px}
-.card{position:relative;aspect-ratio:1.586;max-width:380px;margin:0 auto 20px;border-radius:20px;padding:22px;background:linear-gradient(135deg,#4aa3ff,#0f55c8 60%,#061430);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:20px}
+.card{position:relative;aspect-ratio:1.586;max-width:380px;margin:0 auto 20px;border-radius:20px;padding:22px;background:linear-gradient(135deg,#25a055,#0b6a31 55%,#063c1b);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:20px}
 .card svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fff2;stroke-width:14}
 .card span{position:relative}
-.meter{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--ac)}
+.meter{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--sun)}
 .big{font-size:32px;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.two button{background:var(--soft);border-radius:14px;min-height:50px}
 </style>
 <section id="p-tx" hidden><h2>Extrato</h2><input id="q" type="search" placeholder="Buscar lançamento" aria-label="Buscar lançamento"><div id="all"></div></section>
 <section id="p-card" hidden><h2>Cartão</h2>
-<div class="card"><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:#fff;stroke-opacity:.14;stroke-width:22"><path d="M150 215L205 55l55 160V55l95 160V55M172 160h66"/></svg><span>Arthur Novi</span><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:none"><rect x="24" y="92" width="50" height="37" rx="8" fill="#d6e8ff"/><path d="M24 105h16v11H24M74 105H58v11h16M40 92v37M58 92v37" stroke="#3a6fb0" stroke-width="1.6"/></svg><span>Cartão fictício<small style="color:#d6e8ff">Final 0000</small></span></div>
+<div class="card"><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:#fff;stroke-opacity:.14;stroke-width:22"><path d="M150 215L205 55l55 160V55l95 160V55M172 160h66"/></svg><span>Arthur Novi</span><svg viewBox="0 0 380 240" aria-hidden="true" style="stroke:none"><rect x="24" y="92" width="50" height="37" rx="8" fill="#f5cf4e"/><path d="M24 105h16v11H24M74 105H58v11h16M40 92v37M58 92v37" stroke="#9a7408" stroke-width="1.6"/></svg><span>Cartão fictício<small style="color:#fbeeb0">Final 0000</small></span></div>
 <small>Fatura</small><p class="big" id="bill"></p><div class="meter"><i id="use"></i></div><small id="lim"></small></section>
 <section id="p-goal" hidden><h2>Metas</h2><small>Dinheiro guardado</small><p class="big" id="saved"></p><div class="meter"><i id="gp"></i></div><small id="gt"></small>
 <div class="two"><button data-m="save">Guardar</button><button data-m="take">Resgatar</button></div></section>
@@ -103,7 +103,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 #edit{display:grid;place-items:center;width:50px;height:50px;margin:24px 0 0 auto;border-radius:14px;background:var(--ac);color:var(--on)}#edit svg{width:22px;height:22px}
 #file{position:absolute;width:1px;height:1px;opacity:0}
 .pick{display:grid;place-items:center;margin:0;min-height:50px;border-radius:14px;background:var(--soft);cursor:pointer}
-.pick:focus-within{outline:3px solid #888}
+.pick:focus-within{outline:3px solid #c79300}
 dl{margin:0 0 20px}dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--soft)}dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:right}
 </style>
 <section id="p-me" hidden>
